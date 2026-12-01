@@ -14,6 +14,12 @@
 // replaced with the real post URLs before the entry is submitted.
 //
 //   mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
+//
+// The point of this file is to prove the four posts are real quote posts,
+// each one aimed at a different entry in the pool instead of repeating one.
+// For every post it confirms the quoted target exists and is used only once,
+// then it looks inside the post text for the play code and the handle mention.
+// When any of those checks fails the run stops, so a bad list never ships.
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
